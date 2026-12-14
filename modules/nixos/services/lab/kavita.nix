@@ -15,13 +15,28 @@
 
     services.komga = {
       enable = true;
+      openFirewall = true;
       settings.server.port = 5001;
     };
+
+    networking.firewall.allowedTCPPorts = [ 8085 ];
 
     users.users.komga = {
       isSystemUser = true;
       extraGroups = [ "media" ];
     };
+
+    services.caddy = {
+      enable = true;
+      email = "saifowlenzz@gmail.com";
+      virtualHosts."komgaz.duckdns.org" = {
+        extraConfig = "reverse_proxy 127.0.0.1:${toString config.services.komga.settings.server.port}";
+      };
+    };
+
+    networking.extraHosts = ''
+      127.0.0.1 komgaz.duckdns.org
+    '';
 
     virtualisation.oci-containers = {
       backend = "docker";

@@ -9,6 +9,7 @@
         direnv
         nix
         tmux
+        herdr
       ];
       programs.fzf = {
         enable = true;

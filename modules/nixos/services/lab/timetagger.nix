@@ -17,5 +17,7 @@
         };
       };
     };
+
+    networking.firewall.allowedTCPPorts = [ 9999 ];
   };
 }

@@ -4,6 +4,7 @@
       enable = true;
       host = "0.0.0.0";
       port = 5002;
+      openFirewall = true;
     };
     users.users.audiobookshelf = {
       isSystemUser = true;

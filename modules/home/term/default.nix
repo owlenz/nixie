@@ -8,6 +8,7 @@
         kitty
         ghostty
         alacritty
+        rex
         shell
       ];
     };

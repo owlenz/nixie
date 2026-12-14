@@ -3,9 +3,14 @@
   ...
 }:
 {
+  flake-file.inputs.nixpkgs-vesktop = {
+    url = "github:NixOS/nixpkgs/nixos-unstable";
+  };
+
   flake.modules.homeManager.desktop =
     {
       pkgs,
+      inputs,
       ...
     }:
     {
@@ -31,7 +36,7 @@
         #   withOpenASAR = true;
         #   # withVencord = true;
         # })
-        vesktop
+        inputs.nixpkgs-vesktop.legacyPackages.${pkgs.stdenv.hostPlatform.system}.vesktop
         onlyoffice-desktopeditors
         corefonts
       ];

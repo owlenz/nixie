@@ -29,6 +29,7 @@
         })
       ];
       imports = [
+        config.flake.modules.homeManager.agents
         config.flake.modules.homeManager.web
         config.flake.modules.homeManager.java
         config.flake.modules.homeManager.c

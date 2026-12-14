@@ -11,6 +11,13 @@
     inputs.flake-parts.lib.mkFlake { inherit inputs; } (tree ./modules);
 
   inputs = {
+    ardia = {
+      url = "github:DnzzL/ardia-flake";
+      inputs = {
+        home-manager.follows = "home-manager";
+        nixpkgs.follows = "nixpkgs";
+      };
+    };
     egs-flake = {
       url = "github:svin24/egs-flake";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -44,6 +51,7 @@
         rust-overlay.follows = "rust-overlay";
       };
     };
+    llm-agents.url = "github:numtide/llm-agents.nix";
     niri = {
       url = "github:epireyn/niri-flake";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -54,6 +62,7 @@
     };
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs-firefox.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs-vesktop.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixvim = {
       url = "github:nix-community/nixvim";
       inputs = {
@@ -81,6 +90,11 @@
       url = "git+https://git.outfoxxed.me/outfoxxed/quickshell";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    rex-rune.url = "github:shuv1337/rex-rune";
     rust-overlay = {
       url = "github:oxalica/rust-overlay";
       inputs.nixpkgs.follows = "nixpkgs";

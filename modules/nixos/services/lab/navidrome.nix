@@ -2,6 +2,7 @@
   flake.modules.nixos.navidrome = { pkgs, ... }: {
     services.navidrome = {
       enable = true;
+      openFirewall = true;
       settings.MusicFolder = "/media/Music";
       plugins = with pkgs.navidromePlugins; [
         discord-rich-presence

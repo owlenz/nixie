@@ -29,8 +29,19 @@
       };
       users.groups.media = { };
 
-      networking.networkmanager.enable = true;
+      networking.networkmanager = {
+        enable = true;
+        wifi.powersave = false;
+        dns = "none";
+      };
+      networking.nameservers = [ "127.0.0.1" ];
       systemd.services.systemd-networkd-wait-online.enable = true;
+
+      boot.kernelModules = [ "tcp_bbr" ];
+      boot.kernel.sysctl = {
+        "net.core.default_qdisc" = "fq";
+        "net.ipv4.tcp_congestion_control" = "bbr";
+      };
 
       i18n.defaultLocale = "en_US.UTF-8";
       i18n.extraLocaleSettings = {
@@ -50,7 +61,13 @@
         curl
         wget
       ];
-      networking.firewall.enable = false;
+      networking.firewall = {
+        enable = true;
+        allowedTCPPorts = [
+          3773 # T3 Code
+          10767 # Cider Remote API
+        ];
+      };
       nixpkgs.config.allowUnfree = true;
       system.stateVersion = "26.05";
 

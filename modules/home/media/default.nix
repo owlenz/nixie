@@ -7,8 +7,10 @@
         # config.flake.modules.homeManager.kopuz
       ];
       home.packages = with pkgs; [
-        # local.cider-2
+        cider-2
         pavucontrol
+        open-scq30
+        spotify
         ffmpeg
         qbittorrent
         nicotine-plus

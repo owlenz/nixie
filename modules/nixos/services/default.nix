@@ -10,15 +10,21 @@
         config.flake.modules.nixos.pipewire
         config.flake.modules.nixos.secrets
         config.flake.modules.nixos.virt
+        config.flake.modules.nixos.avahi
       ];
       programs.wireshark.enable = true;
 
-      environment.systemPackages = with pkgs; [ local.fluxcast ];
+      environment.systemPackages = with pkgs; [
+        local.fluxcast
+        altserver-linux
+        libimobiledevice
+      ];
       services = {
         gvfs.enable = true;
         blueman.enable = true;
         flatpak.enable = true;
         cloudflare-warp.enable = true;
+        usbmuxd.enable = true;
         dbus.packages = with pkgs; [ local.fluxcast ];
       };
 

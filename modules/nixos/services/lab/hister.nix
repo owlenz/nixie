@@ -26,5 +26,7 @@ in
 
       };
     };
+
+    networking.firewall.allowedTCPPorts = [ 4433 ];
   };
 }

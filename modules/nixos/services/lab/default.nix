@@ -12,6 +12,7 @@
 
         # config.flake.modules.nixos.syncthing
         # config.flake.modules.nixos.pi-hole
+        config.flake.modules.nixos.adguardhome
         ## streaming media
         config.flake.modules.nixos.jellyfin
         ## *arr services
@@ -29,6 +30,16 @@
         config.flake.modules.nixos.hister
         config.flake.modules.nixos.karakeep
         config.flake.modules.nixos.timetagger
+        config.flake.modules.nixos.home-assistant
+        config.flake.modules.nixos.ntfy
+        config.flake.modules.nixos.tailscale
       ];
+
+      # Caddy reverse proxy (HTTP/HTTPS + HTTP/3)
+      networking.firewall.allowedTCPPorts = [
+        80
+        443
+      ];
+      networking.firewall.allowedUDPPorts = [ 443 ];
     };
 }

@@ -31,5 +31,6 @@
       networking.extraHosts = ''
         127.0.0.1 krkp.duckdns.org
       '';
+      networking.firewall.allowedTCPPorts = [ 3000 ];
     };
 }

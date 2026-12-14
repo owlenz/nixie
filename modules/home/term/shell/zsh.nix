@@ -55,6 +55,14 @@ in
           # go
           export PATH="$HOME/go/bin:$PATH"
           export PATH="$HOME/.local/bin:$PATH"
+
+          # Clear Rex OSC 7577 resume state when agy exits cleanly
+          agy() {
+            command agy "$@"
+            local rc=$?
+            agy-rex-resume clear $$ 2>/dev/null || true
+            return $rc
+          }
         '';
 
         shellAliases = {

@@ -5,6 +5,10 @@
       # sops.secrets."namecheap_dns_password" = { };
       sops.secrets."duckdns_password" = { };
 
+      systemd.services.ddclient = {
+        after = [ "nscd.service" ];
+        wants = [ "nscd.service" ];
+      };
       services.ddclient = {
         enable = true;
         interval = "5min";
@@ -16,7 +20,7 @@
 
         domains = [
           "vaultowlenz"
-          "owlenz"
+          "komgaz"
           "krkp"
           "naviz"
           "absoz"

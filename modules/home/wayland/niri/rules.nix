@@ -21,6 +21,14 @@
         {
           matches = [
             {
+              title = "Slay the Spire 2";
+            }
+          ];
+          open-fullscreen = true;
+        }
+        {
+          matches = [
+            {
               app-id = "feh";
             }
           ];
