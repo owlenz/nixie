@@ -41,6 +41,14 @@
               allow-when-locked = true;
               action = spawn-sh "playerctl play-pause";
             };
+            XF86AudioPlay = {
+              allow-when-locked = true;
+              action = spawn-sh "playerctl play-pause";
+            };
+            XF86AudioPause = {
+              allow-when-locked = true;
+              action = spawn-sh "playerctl play-pause";
+            };
             XF86AudioPrev = {
               allow-when-locked = true;
               action = spawn-sh "playerctl previous";

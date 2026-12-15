@@ -29,7 +29,10 @@
           settings = {
             schemas = {
               kubernetes = [
+                "k8s/*.yaml"
+                "k8s/*.yml"
                 "k8s/**/*.yaml"
+                "k8s/**/*.yml"
                 "*deployment*.yaml"
                 "*service*.yaml"
               ];
